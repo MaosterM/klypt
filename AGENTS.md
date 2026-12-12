@@ -6,7 +6,7 @@ Shared rules for every AI coding tool that works in this repo: Claude Code, GitH
 
 Fill these in per repo. Agents: if a line is still blank, ask before guessing.
 
-- **What this site is:** A personal site about me that also offers my services
+- **What this site is:** klypt's site, both studio and personal: an independent web design and development studio offering websites and web apps to businesses and teams, plus an introduction to the person behind it. Copy speaks as "we".
 - **Stack:** React + Next.js (App Router) with TypeScript
 - **Animation library:** Motion
 - **Icon set:** Lucide
