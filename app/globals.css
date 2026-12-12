@@ -1,0 +1,31 @@
+/* Tailwind v4: utilities plus the theme tokens defined below */
+@import "tailwindcss";
+
+/* Colour tokens: light mode values (dark mode swaps them further down) */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Tailwind theme: exposes the tokens as utilities (bg-background, text-foreground, font-sans) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Dark mode: swap token values only, component rules never change */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Base page styles */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif; /* the loaded Geist font, not Arial */
+}
