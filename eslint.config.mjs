@@ -6,6 +6,15 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // Static export: next/image needs a server, and the build doesn't catch it
+  {
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { name: "next/image", message: "Use the Picture component." },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -13,6 +22,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".wrangler/**", // Wrangler's generated files
   ]),
 ]);
 

@@ -1,0 +1,16 @@
+// Cloudflare Worker config: serves the static export in out/ (no server code)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "klypt",
+  "compatibility_date": "2026-12-01", // set to the date of the first deploy
+  // Static files: out/ is what npm run build writes
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page" // unknown addresses get out/404.html with a 404 status
+  },
+  // Only the custom domain serves the site, so search engines never find a duplicate
+  "workers_dev": false,
+  "preview_urls": false
+  // Custom domain: once it's bought, add a comma above, fill this in and uncomment it
+  // "routes": [{ "pattern": "<klypt-domain>", "custom_domain": true }]
+}

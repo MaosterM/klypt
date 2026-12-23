@@ -32,7 +32,7 @@ const total = items.reduce((sum, item) => sum + item.price, 0); // cents, intege
 - Components are server components by default. Add `'use client'` only to the smallest component that needs state, effects, event handlers or browser APIs.
 - Fetch data in server components or route handlers, not in client effects, unless it must update live.
 - Secrets stay on the server. Only values meant for the browser use the `NEXT_PUBLIC_` prefix.
-- Use `next/image` with `sizes` for responsive images and `priority` on the main hero image. Use `next/font` for fonts. Use `next/link` for internal links.
+- Don't use `next/image`: this site is a static export. Use the project's `Picture` component: `<picture>` with pre-sized AVIF and WebP sources, an `<img>` with `width`, `height` and `alt`, and `fetchPriority="high"` on the first image. Use `next/font` for fonts. Use `next/link` for internal links.
 - Page metadata through the `metadata` export or `generateMetadata`, not hand-written `<head>` tags.
 - Every route that fetches data has `loading.tsx` and `error.tsx`, and `not-found.tsx` where a missing item is possible.
 - Server actions validate their input (Zod) and check authorisation. Treat them as public endpoints.
@@ -40,7 +40,7 @@ const total = items.reduce((sum, item) => sum + item.price, 0); // cents, intege
 ## Animation in React
 - Use the project's one animation library.
 - GSAP: use the `useGSAP` hook from `@gsap/react` with a `scope` ref, so every tween and ScrollTrigger is cleaned up on unmount.
-- Motion: use `motion` components and `AnimatePresence` for exits. Respect `useReducedMotion()`.
+- CSS transitions only in v1 (see `AGENTS.md`). If Motion is added later, use `LazyMotion` with `m` components and respect `useReducedMotion()`.
 - Never animate on every render. Animations run on mount, on state change or on scroll.
 
 ```tsx

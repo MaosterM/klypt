@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s · klypt",
   },
   description:
-    "klypt is an independent web design and development studio. We design, build, and ship websites and web applications for businesses and teams.",
+    "One-page websites for gyms, salons and tuition centres in the Klang Valley.",
 };
 
 // Root layout: wraps every route in <html> and <body>
