@@ -4,6 +4,8 @@ applyTo: "**/*.js,**/*.ts,**/*.tsx,**/*.jsx,**/*.css,**/*.scss,**/*.component.ts
 
 # Motion and animation
 
+This project uses CSS transitions only in v1. The GSAP and Motion sections apply only if a library is added later.
+
 ## Should it animate?
 - Things people do many times a day (typing, keyboard shortcuts, opening a menu they use constantly) get no animation or a very fast, subtle one.
 - Every animation has a purpose you can name: feedback, showing where something came from, a state change, avoiding a jarring jump, or explaining something on a marketing page. "It looks cool" is only enough for rare moments like a first visit or a success screen.

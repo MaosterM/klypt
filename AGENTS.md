@@ -6,16 +6,18 @@ Shared rules for every AI coding tool that works in this repo: Claude Code, GitH
 
 Fill these in per repo. Agents: if a line is still blank, ask before guessing.
 
-- **What this site is:** klypt's site, both studio and personal: an independent web design and development studio offering websites and web apps to businesses and teams, plus an introduction to the person behind it. Copy speaks as "we".
+- **What this site is:** klypt's own site: one page for owners of gyms, salons and tuition centres in the Klang Valley, from a one-person web studio. Copy speaks as "I", and switches to "we" only if a second founder joins.
 - **Stack:** React + Next.js (App Router) with TypeScript
-- **Animation library:** Motion
+- **Animation library:** none. CSS transitions only in v1.
+- **v1 motion budget:** CSS transitions only. No signature interaction, smooth scrolling, scroll-linked animation, WebGL or page transitions. Nothing animates the headline or the first image.
 - **Icon set:** Lucide
 - **Install:** `npm install`
 - **Dev server:** `npm run dev`
 - **Build:** `npm run build`
+- **Preview:** `npm run preview` builds the site and serves `out/` with Wrangler on port 8787. Speed figures are measured only on the live custom domain.
 - **Lint / format:** `npm run lint` (no formatter set up yet)
 - **Tests:** none yet
-- **Deploy target:** Vercel
+- **Deploy target:** Cloudflare Workers static assets (a static export in `out/`), deployed with `npm run deploy` from a clean working tree. Agents never deploy or roll back. They give Ming Ming the command.
 
 Environment: Windows, PowerShell, VS Code. Every command you give me must run in PowerShell.
 
@@ -166,7 +168,7 @@ A change is done when all of these are true, and the reply or PR says how each w
 
 1. It does what was asked, and nothing else was changed along the way.
 2. It builds, lints and passes tests with no new warnings.
-3. Checked at 375px and 1440px, keyboard-only, and with reduced motion on.
+3. Checked at 375px and 1440px, keyboard-only, with reduced motion on, and in each theme the site ships.
 4. No new accessibility failures (axe or Lighthouse accessibility shows no new issues).
 5. No console errors.
 6. New dependencies are named with their licence and size.
@@ -180,3 +182,13 @@ Reviewers, including Copilot code review, follow `.github/instructions/code-revi
 - Review in this order: correctness, security, accessibility, performance, these project rules, then maintainability.
 - Every finding names the file and line, what breaks, for whom and how to fix it. Say whether it must be fixed before merge.
 - Do not comment on formatting the formatter handles, on naming taste, or on comments being "too many". Comments are required here.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
